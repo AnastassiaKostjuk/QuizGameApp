@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QuizGameApp.QuizGamePage"
+             Title="Game: Guess the capital city">
+
+    <Grid>
+        <!-- Фоновое изображение -->
+        <Image Source="adventure3.png"
+               Aspect="AspectFill"
+               Opacity="0.9"
+               ZIndex="0" />
+
+        <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="25">
+
+            <!-- Вопрос -->
+            <Label x:Name="QuestionLabel"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="DarkOliveGreen"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Text="What is the capital of ... ?" />
+
+            <!-- Зона для сброса ответа -->
+            <Border x:Name="DropZone"
+                    Stroke="White"
+                    StrokeThickness="2"
+                    BackgroundColor="#20202080"
+                    WidthRequest="260"
+                    HeightRequest="70"
+                    HorizontalOptions="Center"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="10">
+
+                <!-- Важно: GestureRecognizers должны идти ПЕРЕД содержимым -->
+                <Border.GestureRecognizers>
+                    <DropGestureRecognizer AllowDrop="True"
+                                           DragOver="OnDragOver"
+                                           Drop="OnDrop" />
+                </Border.GestureRecognizers>
+
+                <Label x:Name="DropLabel"
+                       Text="Drag answer here"
+                       TextColor="Gray"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Border>
+
+            <!-- Варианты ответов -->
+            <Grid RowDefinitions="Auto,Auto"
+                  ColumnDefinitions="*,*"
+                  RowSpacing="20"
+                  ColumnSpacing="20"
+                  Padding="10">
+
+                <!-- Вариант 1 -->
+                <Border x:Name="Option1Border"
+                        Grid.Row="0" Grid.Column="0"
+                        BackgroundColor="White"
+                        Stroke="Gray"
+                        StrokeShape="RoundRectangle 8"
+                        Padding="5">
+                    <Label x:Name="Option1"
+                           TextColor="Black"
+                           FontSize="18"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                </Border>
+
+                <!-- Вариант 2 -->
+                <Border x:Name="Option2Border"
+                        Grid.Row="0" Grid.Column="1"
+                        BackgroundColor="White"
+                        Stroke="Gray"
+                        StrokeShape="RoundRectangle 8"
+                        Padding="5">
+                    <Label x:Name="Option2"
+                           TextColor="Black"
+                           FontSize="18"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                </Border>
+
+                <!-- Вариант 3 -->
+                <Border x:Name="Option3Border"
+                        Grid.Row="1" Grid.Column="0"
+                        BackgroundColor="White"
+                        Stroke="Gray"
+                        StrokeShape="RoundRectangle 8"
+                        Padding="5">
+                    <Label x:Name="Option3"
+                           TextColor="Black"
+                           FontSize="18"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                </Border>
+
+                <!-- Вариант 4 -->
+                <Border x:Name="Option4Border"
+                        Grid.Row="1" Grid.Column="1"
+                        BackgroundColor="White"
+                        Stroke="Gray"
+                        StrokeShape="RoundRectangle 8"
+                        Padding="5">
+                    <Label x:Name="Option4"
+                           TextColor="Black"
+                           FontSize="18"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                </Border>
+
+            </Grid>
+
+            <!-- Очки -->
+            <Label x:Name="ScoreLabel"
+                   Text="Score: 0"
+                   FontSize="18"
+                   TextColor="DarkOliveGreen"
+                   HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+    </Grid>
+</ContentPage>
